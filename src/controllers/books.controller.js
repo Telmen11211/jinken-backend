@@ -8,6 +8,12 @@ export function list(req, res) {
   res.json({ count: books.length, data: books });
 }
 
+export function search(req, res) {
+  const q = String(req.query.q ?? "").toLowerCase();
+  const result = books.filter((book) => book.title.toLowerCase().includes(q));
+  res.json({ count: result.length, data: result });
+}
+
 export function getOne(req, res) {
   const book = findBookById(Number(req.params.id));
   if (!book) return bookNotFound(res);
